@@ -35,8 +35,8 @@
             </ListView.View>
         </ListView>
 
-        <Button Content="Add Folder..." HorizontalAlignment="Left" Margin="10,0,0,206" VerticalAlignment="Bottom" Width="85" Click="AddFolderButton_Click"/>
-        <Button x:Name="removeSelectedFolderButton" Content="Remove Folder" HorizontalAlignment="Left" Margin="100,0,0,206" VerticalAlignment="Bottom" Width="100" Click="RemoveFolderButton_Click" IsEnabled="False" RenderTransformOrigin="0.965,0.54"/>
+        <Button Content="Add Folder(s)..." HorizontalAlignment="Left" Margin="10,0,0,206" VerticalAlignment="Bottom" Width="85" Click="AddFolderButton_Click"/>
+        <Button x:Name="removeSelectedFolderButton" Content="Remove Folder(s)" HorizontalAlignment="Left" Margin="100,0,0,206" VerticalAlignment="Bottom" Width="100" Click="RemoveFolderButton_Click" IsEnabled="False" RenderTransformOrigin="0.965,0.54"/>
 
         <Grid HorizontalAlignment="Stretch" VerticalAlignment="Bottom" Margin="5,0,5,160">
             <Grid.ColumnDefinitions>
