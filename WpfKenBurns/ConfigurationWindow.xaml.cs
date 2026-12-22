@@ -18,7 +18,7 @@ using System;
 using System.Diagnostics;
 using System.Linq;
 using System.Windows;
-using Ookii.Dialogs.Wpf;
+using Microsoft.Win32;
 
 namespace WpfKenBurns
 {
@@ -69,17 +69,17 @@ namespace WpfKenBurns
 
             try
             {
-                VistaFolderBrowserDialog dialog = new()
+                OpenFolderDialog dialog = new()
                 {
                     Multiselect = true,
                 };
 
-                if (dialog.ShowDialog() != true)
+                if (dialog.ShowDialog(this) != true)
                 {
                     return;
                 }
 
-                foreach (string folder in dialog.SelectedPaths)
+                foreach (string folder in dialog.FolderNames)
                 {
                     if (configuration.Folders.Any(f => f.Path == folder))
                     {

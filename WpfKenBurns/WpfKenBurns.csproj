@@ -22,7 +22,6 @@
   </PropertyGroup>
 	
   <ItemGroup>
-    <PackageReference Include="Ookii.Dialogs.Wpf" Version="5.0.1" />
     <PackageReference Include="protobuf-net" Version="3.2.56" />
   </ItemGroup>
 	
