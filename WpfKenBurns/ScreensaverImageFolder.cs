@@ -18,5 +18,13 @@ using ProtoBuf;
 
 namespace WpfKenBurns
 {
-    internal record ScreensaverImageFolder([property: ProtoMember(1)] string Path, [property: ProtoMember(2)] bool Recursive);
+    [ProtoContract]
+    internal record ScreensaverImageFolder
+    {
+        [ProtoMember(1)]
+        public required string Path { get; init; }
+
+        [ProtoMember(2)]
+        public required bool Recursive { get; init; }
+    }
 }

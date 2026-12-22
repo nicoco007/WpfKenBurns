@@ -51,7 +51,7 @@ namespace WpfKenBurns
             }
         } = [];
 
-        [ProtoMember(2)]
+        [ProtoMember(2, IsRequired = true)]
         public float Duration
         {
             get;
@@ -67,7 +67,7 @@ namespace WpfKenBurns
             }
         } = 7;
 
-        [ProtoMember(3)]
+        [ProtoMember(3, IsRequired = true)]
         public float FadeDuration
         {
             get;
@@ -83,7 +83,7 @@ namespace WpfKenBurns
             }
         } = 1.5f;
 
-        [ProtoMember(4)]
+        [ProtoMember(4, IsRequired = true)]
         public float MovementFactor
         {
             get;
@@ -99,7 +99,7 @@ namespace WpfKenBurns
             }
         } = 0.05f;
 
-        [ProtoMember(5)]
+        [ProtoMember(5, IsRequired = true)]
         public float ScaleFactor
         {
             get;
@@ -115,7 +115,7 @@ namespace WpfKenBurns
             }
         } = 0.05f;
 
-        [ProtoMember(6)]
+        [ProtoMember(6, IsRequired = true)]
         public BitmapScalingMode Quality
         {
             get;

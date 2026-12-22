@@ -86,7 +86,7 @@ namespace WpfKenBurns
                         continue;
                     }
 
-                    configuration.Folders.Add(new ScreensaverImageFolder(folder, true));
+                    configuration.Folders.Add(new ScreensaverImageFolder() { Path = folder, Recursive = true });
                 }
             }
             catch (Exception ex)
