@@ -5,10 +5,15 @@
 A simple, no-nonsense image screensaver for Windows inspired by macOS's Ken Burns screensaver.
 
 ## Features
-* Highly configurable
-* Images can be sourced from many different folders
-* Supports high DPI monitors and scaling
-* Supports monitor hotplugging (useful for DisplayPort monitors)
+* Smooth panning, zooming, and crossfading between randomly ordered images
+* Images from any number of folders, with or without their subfolders
+* Adjustable timing, movement, zoom, and scaling quality
+* Multi-monitor support, including high DPI and hotplugging
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/configuration-dark.png">
+  <img src="docs/configuration-light.png" alt="Ken Burns screensaver configuration window" width="516">
+</picture>
 
 ## Installing
 Download the ZIP file from [the latest release](https://github.com/nicoco007/WpfKenBurns/releases/latest) and copy `Ken Burns.scr` into `C:\Windows\System32` to install it system-wide. You will need to install the [.NET Desktop Runtime 10](https://aka.ms/dotnet/10.0/windowsdesktop-runtime-win-x64.exe) if you do not already have it.
