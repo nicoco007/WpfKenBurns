@@ -1,6 +1,7 @@
 # WpfKenBurns
+[![Latest Release](https://img.shields.io/github/v/release/nicoco007/WpfKenBurns?style=flat-square)](https://github.com/nicoco007/WpfKenBurns/releases/latest)
 [![Build Status](https://img.shields.io/github/actions/workflow/status/nicoco007/WpfKenBurns/build.yml?branch=main&style=flat-square)](https://github.com/nicoco007/WpfKenBurns/actions)
-[![License](https://img.shields.io/github/license/nicoco007/WpfKenBurns?style=flat-square)](https://github.com/nicoco007/WpfKenBurns/blob/master/LICENSE)
+[![License](https://img.shields.io/github/license/nicoco007/WpfKenBurns?style=flat-square)](https://github.com/nicoco007/WpfKenBurns/blob/main/LICENSE)
 
 A simple, no-nonsense image screensaver for Windows inspired by macOS's Ken Burns screensaver.
 
