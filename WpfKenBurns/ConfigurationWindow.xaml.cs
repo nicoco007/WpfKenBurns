@@ -156,7 +156,7 @@ namespace WpfKenBurns
 
         private void FoldersListView_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
         {
-            removeSelectedFolderButton.IsEnabled = e.AddedItems.Count > 0;
+            removeSelectedFolderButton.IsEnabled = imageSourcesListView.SelectedItems.Count > 0;
         }
     }
 }
