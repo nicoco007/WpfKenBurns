@@ -12,7 +12,7 @@
             <ColumnDefinition Width="8*"/>
             <ColumnDefinition Width="1*"/>
         </Grid.ColumnDefinitions>
-        <Grid Name="grid" Grid.ColumnSpan="3"/>
+        <Canvas Name="canvas" Grid.ColumnSpan="3"/>
         <Viewbox Grid.Column="1">
             <TextBlock Name="errorTextBlock" Foreground="White" />
         </Viewbox>

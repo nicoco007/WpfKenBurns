@@ -32,9 +32,10 @@ namespace WpfKenBurns
         private record Img(
             Image Image,
             Storyboard Storyboard,
-            ThicknessAnimation MarginAnimation,
-            DoubleAnimation WidthAnimation,
-            DoubleAnimation HeightAnimation,
+            DoubleAnimation TranslateXAnimation,
+            DoubleAnimation TranslateYAnimation,
+            DoubleAnimation ScaleXAnimation,
+            DoubleAnimation ScaleYAnimation,
             DoubleAnimation OpacityAnimation);
 
         /// <summary>
@@ -88,32 +89,37 @@ namespace WpfKenBurns
             {
                 Image image = new()
                 {
-                    HorizontalAlignment = HorizontalAlignment.Left,
-                    VerticalAlignment = VerticalAlignment.Top,
                     Stretch = Stretch.UniformToFill,
                     Opacity = 0,
+                    RenderTransform = new TransformGroup
+                    {
+                        Children = { new ScaleTransform(), new TranslateTransform() },
+                    },
                 };
 
                 RenderOptions.SetBitmapScalingMode(image, configuration.Quality);
-                grid.Children.Add(image);
+                canvas.Children.Add(image);
 
                 TimeSpan duration = TimeSpan.FromSeconds(configuration.Duration);
                 TimeSpan fadeDuration = TimeSpan.FromSeconds(configuration.FadeDuration);
-                TimeSpan totalDuration = duration + fadeDuration * 2;
+                TimeSpan totalDuration = duration + (fadeDuration * 2);
 
-                ThicknessAnimation marginAnimation = new(default, default, totalDuration);
-                DoubleAnimation widthAnimation = new(default, default, totalDuration);
-                DoubleAnimation heightAnimation = new(default, default, totalDuration);
+                DoubleAnimation translateXAnimation = new(default, default, totalDuration);
+                DoubleAnimation translateYAnimation = new(default, default, totalDuration);
+                DoubleAnimation scaleXAnimation = new(default, default, totalDuration);
+                DoubleAnimation scaleYAnimation = new(default, default, totalDuration);
                 DoubleAnimation opacityAnimation = new(default, default, fadeDuration);
 
-                Storyboard.SetTarget(marginAnimation, image);
-                Storyboard.SetTarget(widthAnimation, image);
-                Storyboard.SetTarget(heightAnimation, image);
+                Storyboard.SetTarget(translateXAnimation, image);
+                Storyboard.SetTarget(translateYAnimation, image);
+                Storyboard.SetTarget(scaleXAnimation, image);
+                Storyboard.SetTarget(scaleYAnimation, image);
                 Storyboard.SetTarget(opacityAnimation, image);
 
-                Storyboard.SetTargetProperty(marginAnimation, new PropertyPath(MarginProperty));
-                Storyboard.SetTargetProperty(widthAnimation, new PropertyPath(WidthProperty));
-                Storyboard.SetTargetProperty(heightAnimation, new PropertyPath(HeightProperty));
+                Storyboard.SetTargetProperty(translateXAnimation, new PropertyPath("RenderTransform.Children[1].X"));
+                Storyboard.SetTargetProperty(translateYAnimation, new PropertyPath("RenderTransform.Children[1].Y"));
+                Storyboard.SetTargetProperty(scaleXAnimation, new PropertyPath("RenderTransform.Children[0].ScaleX"));
+                Storyboard.SetTargetProperty(scaleYAnimation, new PropertyPath("RenderTransform.Children[0].ScaleY"));
                 Storyboard.SetTargetProperty(opacityAnimation, new PropertyPath(OpacityProperty));
 
                 Storyboard storyboard = new()
@@ -121,12 +127,13 @@ namespace WpfKenBurns
                     Duration = new(totalDuration),
                 };
 
-                storyboard.Children.Add(marginAnimation);
-                storyboard.Children.Add(widthAnimation);
-                storyboard.Children.Add(heightAnimation);
+                storyboard.Children.Add(translateXAnimation);
+                storyboard.Children.Add(translateYAnimation);
+                storyboard.Children.Add(scaleXAnimation);
+                storyboard.Children.Add(scaleYAnimation);
                 storyboard.Children.Add(opacityAnimation);
 
-                images[i] = new(image, storyboard, marginAnimation, widthAnimation, heightAnimation, opacityAnimation);
+                images[i] = new(image, storyboard, translateXAnimation, translateYAnimation, scaleXAnimation, scaleYAnimation, opacityAnimation);
             }
 
             HwndSource source = HwndSource.FromHwnd(windowHandle);
@@ -158,8 +165,8 @@ namespace WpfKenBurns
             Panel.SetZIndex(image, 1);
             Panel.SetZIndex(images[1 - currentSlot].Image, 0);
 
-            double width = grid.ActualWidth;
-            double height = grid.ActualHeight;
+            double width = canvas.ActualWidth;
+            double height = canvas.ActualHeight;
 
             double movementFactor = configuration.MovementFactor + 1;
             double scaleFactor = configuration.ScaleFactor + 1;
@@ -169,8 +176,8 @@ namespace WpfKenBurns
 
             double angle = random.NextDouble() * Math.PI * 2;
 
-            Point p1 = GetPointOnRectangleFromAngle(angle, width * (movementFactor * fromScale - 1), height * (movementFactor * fromScale - 1));
-            Point p2 = GetPointOnRectangleFromAngle(angle + Math.PI, width * (movementFactor * toScale - 1), height * (movementFactor * toScale - 1));
+            Point p1 = GetPointOnRectangleFromAngle(angle, width * ((movementFactor * fromScale) - 1), height * ((movementFactor * fromScale) - 1));
+            Point p2 = GetPointOnRectangleFromAngle(angle + Math.PI, width * ((movementFactor * toScale) - 1), height * ((movementFactor * toScale) - 1));
 
             // center image if its proportions aren't identical to the screen's
             p1.X -= (imageSize.Width - width) / 2;
@@ -178,17 +185,13 @@ namespace WpfKenBurns
             p2.X -= (imageSize.Width - width) / 2;
             p2.Y -= (imageSize.Height - height) / 2;
 
-            ThicknessAnimation marginAnimation = img.MarginAnimation;
-            marginAnimation.From = new Thickness(p1.X, p1.Y, 0, 0);
-            marginAnimation.To = new Thickness(p2.X, p2.Y, 0, 0);
+            img.TranslateXAnimation.From = p1.X;
+            img.TranslateXAnimation.To = p2.X;
+            img.TranslateYAnimation.From = p1.Y;
+            img.TranslateYAnimation.To = p2.Y;
 
-            DoubleAnimation widthAnimation = img.WidthAnimation;
-            widthAnimation.From = imageSize.Width * movementFactor * fromScale;
-            widthAnimation.To = imageSize.Width * movementFactor * toScale;
-
-            DoubleAnimation heightAnimation = img.HeightAnimation;
-            heightAnimation.From = imageSize.Height * movementFactor * fromScale;
-            heightAnimation.To = imageSize.Height * movementFactor * toScale;
+            img.ScaleXAnimation.From = img.ScaleYAnimation.From = movementFactor * fromScale;
+            img.ScaleXAnimation.To = img.ScaleYAnimation.To = movementFactor * toScale;
 
             DoubleAnimation opacityAnimation = img.OpacityAnimation;
             opacityAnimation.From = 0;
@@ -238,7 +241,7 @@ namespace WpfKenBurns
             double x = Math.Clamp(Math.Cos(angle) * max, -width / 2, width / 2);
             double y = Math.Clamp(Math.Sin(angle) * max, -height / 2, height / 2);
 
-            return new Point(x - width / 2, y - height / 2);
+            return new Point(x - (width / 2), y - (height / 2));
         }
 
         private IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
